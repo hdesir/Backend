@@ -25,6 +25,27 @@ export const signup = async (req, res, next) => {
   }
 };
 
+export const signupGoogle = async (req, res, next) => {
+  try {
+    const salt = bcrypt.genSaltSync(10);
+    const hash = bcrypt.hashSync(req.body.password, salt);
+    const user = new User({ ...req.body, password: hash });
+   
+    await user.save()        
+    .then(user => {
+            res.json({
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                fromGoogle: true,
+            });
+        });
+    res.status(200).send("User has been created!");
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const signin = async (req, res, next) => {
   try {
     const user = await User.findOne({ email: req.body.email });
