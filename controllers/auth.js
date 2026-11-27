@@ -38,7 +38,7 @@ export const signupGoogle = async (req, res, next) => {
                 id: user._id,
                 name: user.name,
                 email: user.email,
-                fromGoogle: true,
+                fromGoogle: user.fromGoogle,
             });
         });
     res.status(200).send("User has been created!");
