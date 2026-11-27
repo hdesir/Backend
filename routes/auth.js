@@ -16,4 +16,7 @@ router.post("/google", signupGoogle)
 //SIGN OUT
 router.post("/signout", signout)
 
+//GOOGLE-SIGNIN
+router.post("/gsign", googleAuth)
+
 export default router;
