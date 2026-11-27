@@ -30,7 +30,7 @@ export const signup = async (req, res, next) => {
 export const signupGoogle = async (req, res, next) => {
   try {
 
-    const user = new User(...req.body);
+    const user = new User({...req.body});
    
     await user.save()        
     .then(user => {
