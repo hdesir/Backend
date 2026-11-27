@@ -8,7 +8,10 @@ import jwt from "jsonwebtoken";
 export const signup = async (req, res, next) => {
   try {
 
-    const user = new User(req.body);
+    const salt = bcrypt.genSaltSync(10);
+    const hash = bcrypt.hashSync(req.body.password, salt);
+    const user = new User({ ...req.body, password: hash });
+   
    
     await user.save()        
     .then(user => {
@@ -26,9 +29,8 @@ export const signup = async (req, res, next) => {
 
 export const signupGoogle = async (req, res, next) => {
   try {
-    const salt = bcrypt.genSaltSync(10);
-    const hash = bcrypt.hashSync(req.body.password, salt);
-    const user = new User({ ...req.body, password: hash });
+
+    const user = new User(...req.body);
    
     await user.save()        
     .then(user => {
