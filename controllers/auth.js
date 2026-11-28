@@ -87,9 +87,7 @@ export const googleAuth = async (req, res, next) => {
         body: req.body.email
       })
     }
-    const jwtToken= jwt.sign(user._id," shhhh",{
-      expireIn:"7d"
-    })
+    const jwtToken= jwt.sign({id: user._id},"shhhh")
     return res.status(200).json({
       message: "Google Route Working",
       body: req.body,
