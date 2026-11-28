@@ -3,7 +3,7 @@ import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import { createError } from "../error.js";
 import jwt from "jsonwebtoken";
-
+import {OAuth2Client} from "google-auth-library"
 
 export const signup = async (req, res, next) => {
   try {
@@ -66,24 +66,44 @@ export const signin = async (req, res, next) => {
   }
 };
 
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID)
+
 export const googleAuth = async (req, res, next) => {
   try {
-    const user = await User.findOne({ email: req.body.email });
-    if (user) {
-      const token = jwt.sign({ id: user._id }, process.env.JWT);
-      res
-        .cookie("access_token", token, {
-          httpOnly: true,
-        })
-        .status(200)
-        .json(user._doc);
-    } else {
-      res.json({message: "User not found"})
+
+    const {token} = req.body;
+    const ticket = await client.verifyIdToken({
+
+      id: token,
+      audience: process.env.GOOGLE_CLIENT_ID 
+    });
+    const payload=ticket.getPayload();
+    const {sub,email,name}= payload;
+
+    let user = await User.findOne({email})
+    if(!user){
+      return res.status(400).json({
+        message: "User not found",
+        body: req.body.email
+      })
     }
-  } catch (err) {
+    const jwtToken= jwt.sign(user._id," shhhh",{
+      expireIn:"7d"
+    })
+    return res.status(200).json({
+      message: "Google Route Working",
+      body: req.body,
+    });
+
+
+
+     
+    } catch (err) {
+    return
     next(err);
   }
-};
+}
+;
 
 export const signout = (req, res) => {
 
