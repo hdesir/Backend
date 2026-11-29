@@ -72,7 +72,7 @@ export const googleLogin = async (req, res, next) => {
   try {
 
     const {token} = req.body;
-    const ticket = await client.verifyGoogleToken({
+    const ticket = await client.verifyIdToken({
 
       idToken: token,
       audience: process.env.GOOGLE_CLIENT_ID 
