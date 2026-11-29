@@ -1,5 +1,5 @@
 import express from "express";
-import { googleAuth, signin, signup, signout, signupGoogle } from "../controllers/auth.js";
+import { googleLogin, signin, signup, signout, signupGoogle } from "../controllers/auth.js";
 
 const router = express.Router();
 
@@ -17,6 +17,6 @@ router.post("/google", signupGoogle)
 router.post("/signout", signout)
 
 //GOOGLE-SIGNIN
-router.post("/gsign", googleAuth)
+router.post("/gsign", googleLogin)
 
 export default router;
