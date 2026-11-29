@@ -80,17 +80,18 @@ export const googleLogin = async (req, res, next) => {
     const payload=ticket.getPayload();
     const {sub,email,name}= payload;
 
-    let user = await User.findOne({email})
+    const user = await User.findOne({email})
     if(!user){
       return res.status(400).json({
         message: "User not found",
         body: req.body.email
       })
     }
-    const jwtToken= jwt.sign(user._id," shhhh")
+
+    const jwtToken= jwt.sign({ id: user._id }," shhhh")
     return res.status(200).json({
       message: "Google Route Working",
-      body: [req.body,client]
+      body: [req.body,user]
     });
     } catch (err) {
     return
