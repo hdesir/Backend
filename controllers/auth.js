@@ -100,15 +100,6 @@ export const googleLogin = async (req, res, next) => {
 ;
 
 
-
-     
-    } catch (err) {
-    return
-    next(err);
-  }
-}
-;
-
 export const signout = (req, res) => {
 
     res.clearCookie("token");
