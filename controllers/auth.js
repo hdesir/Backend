@@ -68,13 +68,13 @@ export const signin = async (req, res, next) => {
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID)
 
-export const googleAuth = async (req, res, next) => {
+export const googleLogin = async (req, res, next) => {
   try {
 
     const {token} = req.body;
-    const ticket = await client.verifyIdToken({
+    const ticket = await client.verifyGoogleToken({
 
-      id: token,
+      idToken: token,
       audience: process.env.GOOGLE_CLIENT_ID 
     });
     const payload=ticket.getPayload();
@@ -87,11 +87,17 @@ export const googleAuth = async (req, res, next) => {
         body: req.body.email
       })
     }
-    const jwtToken= jwt.sign({id: user._id},"shhhh")
+    const jwtToken= jwt.sign(user._id," shhhh")
     return res.status(200).json({
       message: "Google Route Working",
-      body: req.body,
+      body: [req.body,client]
     });
+    } catch (err) {
+    return
+    next(err);
+  }
+}
+;
 
 
 
