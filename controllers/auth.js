@@ -89,7 +89,7 @@ export const googleLogin = async (req, res, next) => {
     }
 
     const jwtToken= jwt.sign({ id: user._id }," shhhh")
-    res.cookie("access_token", token, {httpOnly: true}).status(200).json(payload);
+    res.cookie("access_token", token, {httpOnly: true}).status(200).json(user._doc);
     } catch (err) {
     return
     next(err);
