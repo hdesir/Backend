@@ -129,7 +129,7 @@ export const addVideo = async (req, res, next) => {
     try {
       res.setHeader('Access-Control-Allow-Origin', '*');
       const videos = await Video.find(
-        { $text: { $search: searchQuery } }
+        { $text: { $search: query } }
       ).limit(200).sort({TrendValue: -1});
      
       
