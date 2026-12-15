@@ -105,22 +105,22 @@ export const addVideo = async (req, res, next) => {
   //    }
   //  };
   
-  export const search = async (req, res, next) => {
-    const query = req.query.q;
-    try {
+  // export const search = async (req, res, next) => {
+  //   const query = req.query.q;
+  //   try {
      
-      const videos = await Videos.find({
-          { $title: { $search: query} },
-          { score: { $meta: "textScore" } }
+  //     const videos = await Videos.find({
+  //         { $title: { $search: query} },
+  //         { score: { $meta: "textScore" } }
         
-      }).limit(40).sort({ score: { $meta: "textScore" } });
+  //     }).limit(40).sort({ score: { $meta: "textScore" } });
       
     
-      res.status(200).json(videos);
-    } catch (err) {
-      next(err);
-    }
-  };
+  //     res.status(200).json(videos);
+  //   } catch (err) {
+  //     next(err);
+  //   }
+  // };
 
     export const search2 = async (req, res, next) => {
     const query = req.query.q;
