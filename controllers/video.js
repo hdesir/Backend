@@ -110,9 +110,10 @@ export const addVideo = async (req, res, next) => {
     try {
      
       const videos = await Videos.find({
-        tags: { $regex: query, $options: "i" },
+          { $title: { $search: query} },
+          { score: { $meta: "textScore" } }
         
-      }).limit(40).sort({views: -1});
+      }).limit(40).sort({ score: { $meta: "textScore" } });
       
     
       res.status(200).json(videos);
