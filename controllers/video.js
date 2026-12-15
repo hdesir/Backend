@@ -128,10 +128,9 @@ export const addVideo = async (req, res, next) => {
     const query = req.query.q;
     try {
       res.setHeader('Access-Control-Allow-Origin', '*');
-      const videos = await Video.find({
-         tags: { $regex: query, $options: "i",
-        
-      }}).limit(200).sort({TrendValue: -1});
+      const videos = await Video.find(
+        { $text: { $search: searchQuery } }
+      ).limit(200).sort({TrendValue: -1});
      
       
       res.status(200).json(videos);
