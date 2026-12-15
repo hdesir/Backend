@@ -124,12 +124,21 @@ export const addVideo = async (req, res, next) => {
     }
   };
 
-    export const search2 = async (req, res, next) => {
+export const search2 = async (req, res, next) => {
     const query = req.query.q;
     try {
       res.setHeader('Access-Control-Allow-Origin', '*');
-      const videos = await Video.find(
-        { $text: { $search: query } }
+      const videos = await Video.aggregate(
+        
+        { $search: {
+          text: {
+            query: query,
+            path: ["title","category","tags"],
+            fuzzy: {maxEdits: 3}
+          }
+        }
+        }
+          
       ).limit(200).sort({TrendValue: -1});
      
       
