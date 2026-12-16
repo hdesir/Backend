@@ -133,7 +133,7 @@ export const search2 = async (req, res, next) => {
       
       res.setHeader('Access-Control-Allow-Origin', '*');
       
-      const videos = await Videos.aggregate(
+      const videos = await Videos.aggregate([
   {
     $match: {
       $or: [
@@ -141,7 +141,7 @@ export const search2 = async (req, res, next) => {
         { category: { $regex: regex, $options: "i" } }
       ]
     }
-  });
+  }]);
 
       
       res.status(200).json(videos);
