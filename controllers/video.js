@@ -140,6 +140,12 @@ export const search2 = async (req, res, next) => {
     }
   } ]
         )
+
+              res.status(200).json(videos);
+    } catch (err) {
+      next(err);
+    }
+  }
   ;
 
     export const category = async (req, res, next) => {
