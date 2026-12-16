@@ -136,7 +136,8 @@ export const search2 = async (req, res, next) => {
       const videos = await Videos.find({
   $or: [
     { title: regex },
-    { category: regex }
+    { category: regex },
+    { tags: regex }
   ]
 }
           
