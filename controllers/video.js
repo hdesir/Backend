@@ -142,7 +142,13 @@ export const search2 = async (req, res, next) => {
       ]
     }
   }
-      ]).collation({ locale: "en", strength: 1 });
+      ], 
+  {
+    collation: {
+      locale: "en", // Or your target language, e.g., "es", "fr"
+      strength: 1
+    }
+  });
 
       
       res.status(200).json(videos);
