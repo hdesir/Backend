@@ -143,7 +143,7 @@ export const search2 = async (req, res, next) => {
       locale: "en", // Or your target language, e.g., "es", "fr"
       strength: 1
     }
-  }]);
+  });
       res.status(200).json(videos);
     } catch (err) {
       next(err);
