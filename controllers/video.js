@@ -133,11 +133,33 @@ export const search2 = async (req, res, next) => {
       
       res.setHeader('Access-Control-Allow-Origin', '*');
       
-      const videos = await Videos.find({
-  $or: [
-    { title: regex },
-    { category: regex },
-    { tags: regex }
+      const videos = await Videos..aggregate([
+  {
+    $match: {
+      $or: [
+        { title: { $regex: regex, $options: "i" } },
+        { category: { $regex: regex, $options: "i" } }
+      ]
+    }
+  },
+  {
+    $addFields: {
+      priority: {
+        $cond: {
+          if: { $regexMatch: { input: "$title", regex: regex, options: "i" } },
+          then: 1, // Title match (Higher priority)
+          else: 2  // Category-only match
+        }
+      }
+    }
+  },
+  {
+    $sort: { priority: 1, createdAt: -1 } // Sorts title matches first, then newest
+  },
+  {
+    $project: { priority: 0 } // Removes the temporary field from the output
+  }
+]);
   ]
 }
           
