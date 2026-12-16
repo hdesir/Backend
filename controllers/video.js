@@ -160,11 +160,7 @@ export const search2 = async (req, res, next) => {
     $project: { priority: 0 } // Removes the temporary field from the output
   }
 ]);
-  ]
-}
-          
-      );
-     
+
       
       res.status(200).json(videos);
      
