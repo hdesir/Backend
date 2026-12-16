@@ -128,16 +128,12 @@ export const search2 = async (req, res, next) => {
     const query = req.query.q;
     try {
       res.setHeader('Access-Control-Allow-Origin', '*');
-      const videos = await Video.aggregate(
-        
-        { $search: {
-          text: {
-            query: query,
-            path: ["title","category","tags"],
-            fuzzy: {maxEdits: 3}
-          }
-        }
-        }
+      const videos = await Video.find({
+  $or: [
+    { title: { $regex: query, $options: "i" } },
+    { category: { $regex: query, $options: "i" } }
+  ]
+}
           
       ).limit(200).sort({TrendValue: -1});
      
