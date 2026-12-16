@@ -127,7 +127,7 @@ export const addVideo = async (req, res, next) => {
 export const search2 = async (req, res, next) => {
     const query = req.query.q;
     const escapedTerm = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp(escapedTerm, "i");
+    const regex = new RegExp(escapedTerm);
   
     try {
       
@@ -141,7 +141,8 @@ export const search2 = async (req, res, next) => {
         { category: { $regex: regex, $options: "i" } }
       ]
     }
-  }]);
+  }
+      ]);
 
       
       res.status(200).json(videos);
