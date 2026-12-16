@@ -146,7 +146,7 @@ export const search2 = async (req, res, next) => {
   },
     {
     $match: {
-      score: { $lt: 2 }
+      score: { $gt: 2 }
     }
   }
 ]
