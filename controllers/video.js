@@ -112,7 +112,7 @@ export const addVideo = async (req, res, next) => {
       const videos = await Videos.find(
         {title: { $regex: query, $options: "i" }
         }
-      ).collation({ locale: "en", strength: 1 });
+      ).collation({ locale: "fr", strength: 1 });
       res.status(200).json(videos);
     } catch (err) {
       next(err);
@@ -128,17 +128,19 @@ export const search2 = async (req, res, next) => {
       res.setHeader('Access-Control-Allow-Origin', '*');
       
       const videos = await Videos.aggregate([
-  { $match: {
+  { 
+    $match: {
       $or: [
         { title: query},
         { category:  query}
       ]
     }
   }
+        ]
   , 
   {
     collation: {
-      locale: "fr", // Or your target language, e.g., "es", "fr"
+      locale: "en", // Or your target language, e.g., "es", "fr"
       strength: 1
     }
   }]);
