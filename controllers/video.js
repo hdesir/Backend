@@ -126,8 +126,7 @@ export const addVideo = async (req, res, next) => {
 
 export const search2 = async (req, res, next) => {
     const query = req.query.q;
-    const escapedTerm = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp(escapedTerm);
+
   
     try {
       
@@ -137,8 +136,8 @@ export const search2 = async (req, res, next) => {
   {
     $match: {
       $or: [
-        { title: { $regex: regex, $options: "i" } },
-        { category: { $regex: regex, $options: "i" } }
+        { title: { $regex: query, $options: "i" } },
+        { category: { $regex: query, $options: "i" } }
       ]
     }
   }
