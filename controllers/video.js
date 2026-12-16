@@ -143,7 +143,13 @@ export const search2 = async (req, res, next) => {
     $set: {
       score: { $meta: "searchScore" }
     }
-  }]
+  },
+    {
+    $match: {
+      score: { $lt: 2 }
+    }
+  }
+]
         )
 
               res.status(200).json(videos);
