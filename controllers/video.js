@@ -145,7 +145,7 @@ export const search2 = async (req, res, next) => {
       ], 
   {
     collation: {
-      locale: "en", // Or your target language, e.g., "es", "fr"
+      locale: "fr", // Or your target language, e.g., "es", "fr"
       strength: 1
     }
   });
