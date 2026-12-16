@@ -112,7 +112,7 @@ export const addVideo = async (req, res, next) => {
       const videos = await Videos.find(
         {title: { $regex: query, $options: "i" }
         }
-      ).collation({ locale: "fr", strength: 1 });
+      ).collation({ locale: "fr", strength: 1 }).sort({views: -1});
       res.status(200).json(videos);
     } catch (err) {
       next(err);
