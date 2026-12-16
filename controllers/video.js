@@ -139,11 +139,9 @@ export const search2 = async (req, res, next) => {
       }
     }
   },
-   {
-    $project: {
-      title: 1,
-      category: 1,
-      score: { $meta: "searchScore" } // Exposes the relevance score
+  {
+    $set: {
+      score: { $meta: "searchScore" }
     }
   }]
         )
