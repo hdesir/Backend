@@ -109,17 +109,10 @@ export const addVideo = async (req, res, next) => {
   const query = req.query.q;
     try {
       res.setHeader('Access-Control-Allow-Origin', '*');
-      const videos = await Videos.aggregate([
-        {
-    $search: {
-      text: {
-        query: query,
-        path: "title"
-      }
-    }
-  }
-        
-]);
+      const videos = await Videos.find(
+        {title: { $in: query, $options: "i" }
+        }
+      ).collation({ locale: "en", strength: 1 }).sort({views: -1});
       res.status(200).json(videos);
     } catch (err) {
       next(err);
