@@ -132,7 +132,9 @@ export const search2 = async (req, res, next) => {
   { 
     $match: {
       $or: [
-        { channelT: query }
+        { title: { $regex: query, $options: "i"} },
+        { category:  { $regex: query, $options: "i"} },
+        // { channelT: query }
       ]
     }
   }
