@@ -127,18 +127,20 @@ export const addVideo = async (req, res, next) => {
 export const search2 = async (req, res, next) => {
     const query = req.query.q;
     const escapedTerm = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const regex = new RegExp(escapedTerm, "i")
+    const regex = new RegExp(escapedTerm, "i");
   
     try {
+      
       res.setHeader('Access-Control-Allow-Origin', '*');
-      const videos = await Video.find({
+      
+      const videos = await Videos.find({
   $or: [
     { title: regex },
     { category: regex }
   ]
 }
           
-      ).limit(200).sort({TrendValue: -1});
+      );
      
       
       res.status(200).json(videos);
@@ -154,7 +156,7 @@ export const search2 = async (req, res, next) => {
     try {
       res.setHeader('Access-Control-Allow-Origin', '*');
       const page = req.query.page || 1;
-      const limit = req.query.limit || 50;
+      const limit = req.query.limit || 100;
       const skip = (page -1) * limit;
 
       const videos = await Videos.find({
