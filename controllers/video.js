@@ -132,16 +132,15 @@ export const search2 = async (req, res, next) => {
       
       res.setHeader('Access-Control-Allow-Origin', '*');
       
-      const videos = await Videos.aggregate([
-  {
-    $match: {
+      const videos = await Videos.aggregate(
+  { $match: {
       $or: [
-        { title: { $regex: query, $options: "i" } },
-        { category: { $regex: query, $options: "i" } }
+        { title: query},
+        { category:  query}
       ]
     }
   }
-      ], 
+      , 
   {
     collation: {
       locale: "fr", // Or your target language, e.g., "es", "fr"
