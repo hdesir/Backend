@@ -134,11 +134,18 @@ export const search2 = async (req, res, next) => {
       index: "default", // Your Atlas Search index name
       text: {
         query: query,
-        path: ["title", "category"],
+        path: ["title", "channelT"],
         fuzzy: { maxEdits: 1 } // Optional: also tolerates minor typos
       }
     }
-  } ]
+  },
+   {
+    $project: {
+      title: 1,
+      category: 1,
+      score: { $meta: "searchScore" } // Exposes the relevance score
+    }
+  }]
         )
 
               res.status(200).json(videos);
