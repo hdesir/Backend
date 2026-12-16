@@ -134,7 +134,7 @@ export const search2 = async (req, res, next) => {
       index: "default", // Your Atlas Search index name
       text: {
         query: query,
-        path: ["title", "channelT"],
+        path: ["channelT", "title"],
         fuzzy: { maxEdits: 1 } // Optional: also tolerates minor typos
       }
     }
