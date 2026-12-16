@@ -129,28 +129,18 @@ export const search2 = async (req, res, next) => {
       
       const videos = await Videos.aggregate(
   [
-  { 
-    $match: {
-      $or: [
-        { title: { $regex: query, $options: "i"} },
-        { category:  { $regex: query, $options: "i"} },
-        // { channelT: query }
-      ]
+   {
+    $search: {
+      index: "default", // Your Atlas Search index name
+      text: {
+        query: query,
+        path: ["title", "category"],
+        fuzzy: { maxEdits: 1 } // Optional: also tolerates minor typos
+      }
     }
-  }
-        ]
-  , 
-  {
-    collation: {
-      locale: "en", // Or your target language, e.g., "es", "fr"
-      strength: 1
-    }
-  });
-      res.status(200).json(videos);
-    } catch (err) {
-      next(err);
-    }
-  };
+  } ]
+        )
+  ;
 
     export const category = async (req, res, next) => {
     const query = req.query.q;
