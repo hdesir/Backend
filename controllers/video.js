@@ -127,7 +127,7 @@ export const search2 = async (req, res, next) => {
       
       res.setHeader('Access-Control-Allow-Origin', '*');
       
-      const videos = await Videos.aggregate(
+      const videos = await Videos.aggregate([
   { $match: {
       $or: [
         { title: query},
@@ -141,7 +141,7 @@ export const search2 = async (req, res, next) => {
       locale: "fr", // Or your target language, e.g., "es", "fr"
       strength: 1
     }
-  });
+  }]);
       res.status(200).json(videos);
     } catch (err) {
       next(err);
