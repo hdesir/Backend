@@ -46,10 +46,8 @@ export const addVideo = async (req, res, next) => {
   
    export const addView = async (req, res, next) => {
      try {
-      await Videos.findOneAndUpdate(
-        { fieldToMatch: "title" }
-      );
-       res.status(200).json("The view has been increased.");
+     const video = await Videos.findOneAndUpdate(req.params.title);
+       res.status(200).json("Updated", video);
        
      } catch (err) {
       next(err);
