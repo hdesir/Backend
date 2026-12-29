@@ -53,7 +53,7 @@ export const addVideo = async (req, res, next) => {
 
        const update = await Videos.findOne({ title: req.body.title })
        
-       res.status(200).json("updated", update);
+       res.status(200).json(update);
        
      } catch (err) {
       next(err);
